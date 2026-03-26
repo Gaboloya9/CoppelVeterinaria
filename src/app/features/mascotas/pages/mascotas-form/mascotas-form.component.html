@@ -1,0 +1,54 @@
+<mat-card class="form-page">
+  <div class="form-header">
+    <div>
+      <h2 class="title">{{ editMode ? 'Editar Mascota' : 'Nueva Mascota' }}</h2>
+      <p class="subtitle">Completa los campos obligatorios (*)</p>
+    </div>
+
+    <span *ngIf="editMode" class="badge">EN EDICIÓN</span>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="grid">
+
+    <mat-form-field class="field md" appearance="outline">
+      <mat-label>Nombre Mascota *</mat-label>
+      <input matInput formControlName="nombreMascota" placeholder="Ej. Luna" />
+      <mat-error *ngIf="form.get('nombreMascota')?.hasError('required')"> Obligatorio </mat-error>
+    </mat-form-field>
+
+
+    <mat-form-field class="field md" appearance="outline">
+      <mat-label>Nombre Dueño *</mat-label>
+      <input matInput formControlName="nombreDueno" placeholder="Ej. Carlos" />
+      <mat-error *ngIf="form.get('nombreDueno')?.hasError('required')"> Obligatorio </mat-error>
+    </mat-form-field>
+
+
+    <mat-form-field class="field md" appearance="outline">
+      <mat-label>Enfermedad *</mat-label>
+      <input matInput formControlName="enfermedad" placeholder="Ej. Gripe" />
+      <mat-error *ngIf="form.get('enfermedad')?.hasError('required')"> Obligatorio </mat-error>
+    </mat-form-field>
+
+
+    <mat-form-field class="field sm" appearance="outline">
+      <mat-label>Edad</mat-label>
+      <input matInput type="number" formControlName="edad" min="0" placeholder="Ej. 3" />
+    </mat-form-field>
+
+
+    <mat-form-field class="field sm" appearance="outline">
+      <mat-label>Fecha Ingreso *</mat-label>
+      <input matInput type="date" formControlName="fechaIngreso" />
+      <mat-error *ngIf="form.get('fechaIngreso')?.hasError('required')"> Obligatorio </mat-error>
+    </mat-form-field>
+
+
+    <div class="actions">
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
+        {{ editMode ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button mat-stroked-button type="button" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</mat-card>
